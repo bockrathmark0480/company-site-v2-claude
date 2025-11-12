@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { WebAppCard } from "@/components/ui/web-app-card";
+import { Counter } from "@/components/ui/counter";
+import { AnimatedBackground } from "@/components/ui/animated-background";
 import { SERVICES, SAMPLE_TOOLS, INDUSTRIES, METRICS, TESTIMONIALS } from "@/lib/constants";
 
 export default function HomePage() {
@@ -10,19 +13,15 @@ export default function HomePage() {
     <div className="flex flex-col">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-primary/95 to-primary/90">
-        {/* Animated Background Pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300D9FF' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }} />
-        </div>
+        {/* Animated Background */}
+        <AnimatedBackground />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
           <div className="space-y-8">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight animate-fade-in">
               Transform Healthcare & Telecom
               <br />
-              <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-secondary via-accent to-orange bg-clip-text text-transparent">
                 Operations with Enterprise AI
               </span>
             </h1>
@@ -48,17 +47,17 @@ export default function HomePage() {
             {/* Trust Bar */}
             <div className="pt-12 border-t border-white/20">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-white/90">
-                <div className="flex items-center justify-center gap-2">
-                  <span className="text-accent text-2xl">⭐</span>
-                  <span className="text-sm">Former #2 Nationally Ranked Verizon Director</span>
+                <div className="flex flex-col items-center justify-center gap-2 p-4 rounded-lg bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all">
+                  <span className="text-orange text-3xl">⭐</span>
+                  <span className="text-sm text-center font-medium">Former #2 Nationally Ranked Verizon Director</span>
                 </div>
-                <div className="flex items-center justify-center gap-2">
-                  <span className="text-secondary text-2xl">🤖</span>
-                  <span className="text-sm">{METRICS.aiAgentsBuilt} Custom AI Agents Built</span>
+                <div className="flex flex-col items-center justify-center gap-2 p-4 rounded-lg bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all">
+                  <span className="text-secondary text-3xl">🤖</span>
+                  <span className="text-sm text-center font-medium">{METRICS.aiAgentsBuilt} Custom AI Agents Built</span>
                 </div>
-                <div className="flex items-center justify-center gap-2">
-                  <span className="text-accent text-2xl">👥</span>
-                  <span className="text-sm">{METRICS.accountsServed} B2B Accounts Served</span>
+                <div className="flex flex-col items-center justify-center gap-2 p-4 rounded-lg bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-all">
+                  <span className="text-accent text-3xl">👥</span>
+                  <span className="text-sm text-center font-medium">{METRICS.accountsServed} B2B Accounts Served</span>
                 </div>
               </div>
             </div>
@@ -221,12 +220,25 @@ export default function HomePage() {
                   <div className="flex items-start justify-between">
                     <div className="w-12 h-12 bg-gradient-to-br from-secondary/20 to-accent/20 rounded-lg flex items-center justify-center">
                       <span className="text-2xl">
+                        {tool.icon === "Users" && "👥"}
                         {tool.icon === "Calculator" && "🧮"}
-                        {tool.icon === "LineChart" && "📈"}
-                        {tool.icon === "Target" && "🎯"}
-                        {tool.icon === "FileText" && "📄"}
+                        {tool.icon === "Sparkles" && "✨"}
+                        {tool.icon === "Search" && "🔍"}
+                        {tool.icon === "Plane" && "✈️"}
+                        {tool.icon === "Trophy" && "🏆"}
+                        {tool.icon === "Rocket" && "🚀"}
                         {tool.icon === "TrendingUp" && "📊"}
+                        {tool.icon === "ShoppingCart" && "🛒"}
+                        {tool.icon === "Radio" && "📡"}
+                        {tool.icon === "Crown" && "👑"}
+                        {tool.icon === "Lightbulb" && "💡"}
+                        {tool.icon === "Workflow" && "⚙️"}
+                        {tool.icon === "Target" && "🎯"}
+                        {tool.icon === "CheckCircle" && "✓"}
                         {tool.icon === "Mail" && "✉️"}
+                        {tool.icon === "Link" && "🔗"}
+                        {tool.icon === "Code" && "💻"}
+                        {tool.icon === "Library" && "📚"}
                       </span>
                     </div>
                     {tool.demoAvailable && (
@@ -260,6 +272,73 @@ export default function HomePage() {
             <Link href="/tools">
               <Button size="lg" variant="gradient">
                 View Full Library ({METRICS.automationTools} Tools)
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Web Apps Showcase */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <div className="inline-block px-4 py-2 bg-orange/10 text-orange rounded-full text-sm font-semibold mb-4">
+              🚀 Live Demos Available
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
+              Featured Web Applications
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Try our production-ready web apps built with cutting-edge AI technology
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <WebAppCard
+              title="Business Council v3"
+              description="Multi-agent AI system with 5 specialized advisors (CEO, CMO, CFO, CTO, COO) providing strategic business guidance"
+              url="https://business-council-v3-cepezlaui-marks-projects-4cf51a9a.vercel.app/"
+              category="Multi-Agent System"
+              features={[
+                "5 Expert AI Advisors",
+                "Real-time Strategic Analysis",
+                "Collaborative Decision Making",
+                "Executive-Level Insights"
+              ]}
+            />
+            <WebAppCard
+              title="MAB AI Business Calculator"
+              description="Interactive ROI calculator for AI automation investments with detailed cost-benefit analysis"
+              url="https://mab-ai-business-calculator-two.vercel.app/"
+              category="ROI Analysis"
+              features={[
+                "Real-time ROI Calculations",
+                "Cost-Benefit Analysis",
+                "Visual Data Insights",
+                "Customizable Parameters"
+              ]}
+            />
+            <WebAppCard
+              title="Branding Campaign v2"
+              description="AI-powered branding campaign generator creating comprehensive marketing strategies"
+              url="https://branding-campaign-v2.vercel.app/"
+              category="Marketing AI"
+              features={[
+                "Campaign Strategy Generation",
+                "Brand Voice Analysis",
+                "Multi-Channel Planning",
+                "Creative Asset Recommendations"
+              ]}
+            />
+          </div>
+
+          <div className="mt-12 text-center">
+            <p className="text-gray-600 mb-4">
+              These are just a few examples from our library of {METRICS.webApps} web applications
+            </p>
+            <Link href="/tools">
+              <Button variant="outline" size="lg">
+                Explore All Applications →
               </Button>
             </Link>
           </div>
@@ -322,24 +401,31 @@ export default function HomePage() {
       {/* Social Proof Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Metrics */}
+          {/* Metrics with animated counters */}
           <div className="grid md:grid-cols-3 gap-8 mb-20">
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-primary mb-2">
-                {METRICS.revenueImpact}
-              </div>
+            <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-primary/5 to-primary/10 border border-primary/10">
+              <Counter
+                end={12}
+                suffix="M+"
+                prefix="$"
+                className="text-5xl md:text-6xl font-bold text-primary mb-2"
+              />
               <div className="text-xl text-gray-600">Revenue Impact Delivered</div>
             </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-secondary mb-2">
-                {METRICS.aiAgentsBuilt}
-              </div>
+            <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-secondary/5 to-secondary/10 border border-secondary/10">
+              <Counter
+                end={40}
+                suffix="+"
+                className="text-5xl md:text-6xl font-bold text-secondary mb-2"
+              />
               <div className="text-xl text-gray-600">Custom AI Agents Built</div>
             </div>
-            <div className="text-center">
-              <div className="text-5xl md:text-6xl font-bold text-accent mb-2">
-                {METRICS.accountsServed}
-              </div>
+            <div className="text-center p-8 rounded-2xl bg-gradient-to-br from-accent/5 to-accent/10 border border-accent/10">
+              <Counter
+                end={5000}
+                suffix="+"
+                className="text-5xl md:text-6xl font-bold text-accent mb-2"
+              />
               <div className="text-xl text-gray-600">B2B Accounts Served</div>
             </div>
           </div>

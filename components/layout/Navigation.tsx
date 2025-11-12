@@ -32,18 +32,12 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 bg-gradient-to-br from-secondary to-accent rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-transform">
-              <span className="text-white font-bold text-xl">M</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-bold text-lg leading-tight text-primary">
-                MAB AI
-              </span>
-              <span className="text-xs text-gray-600 leading-tight">
-                Strategies
-              </span>
-            </div>
+          <Link href="/" className="flex items-center group">
+            <img
+              src="/logo.svg"
+              alt="MAB AI Strategies"
+              className="h-12 w-auto transform group-hover:scale-105 transition-transform"
+            />
           </Link>
 
           {/* Desktop Navigation */}

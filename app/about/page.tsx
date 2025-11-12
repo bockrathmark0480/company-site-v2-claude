@@ -36,6 +36,13 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
+              <div className="mb-8">
+                <img
+                  src="/headshot-placeholder.svg"
+                  alt="Mark Bockrath - Founder of MAB AI Strategies"
+                  className="w-64 h-64 rounded-2xl shadow-2xl mx-auto md:mx-0 border-4 border-white/20"
+                />
+              </div>
               <h1 className="text-5xl md:text-6xl font-bold mb-6">
                 Meet {COMPANY.founder}
               </h1>
@@ -46,7 +53,7 @@ export default function AboutPage() {
                 Combining enterprise business acumen with technical AI expertise to deliver results-driven solutions
               </p>
               <Link href="/contact">
-                <Button size="lg" variant="secondary">
+                <Button size="lg" variant="orange">
                   Let's Connect
                 </Button>
               </Link>

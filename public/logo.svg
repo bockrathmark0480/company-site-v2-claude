@@ -1,0 +1,19 @@
+<svg width="200" height="60" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- MAB Icon -->
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00D9FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00F5A0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Icon Background -->
+  <rect x="2" y="2" width="56" height="56" rx="12" fill="url(#logoGradient)"/>
+
+  <!-- M Letter -->
+  <path d="M15 42V18L30 32L45 18V42H40V28L30 38L20 28V42H15Z" fill="white" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Text -->
+  <text x="70" y="28" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#0A2463">MAB AI</text>
+  <text x="70" y="46" font-family="Arial, sans-serif" font-size="14" font-weight="500" fill="#64748B">Strategies LLC</text>
+</svg>
