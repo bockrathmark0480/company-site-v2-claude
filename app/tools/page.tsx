@@ -11,7 +11,7 @@ export default function ToolsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const categories = ["All", "Sales", "Operations", "Analytics", "Customer Service", "Development"];
+  const categories = ["All", "Multi-Agent Systems", "Automation Agents", "Sales", "Analytics", "Operations", "Marketing", "Productivity", "Leadership", "HR", "Development", "Integration"];
 
   const filteredTools = SAMPLE_TOOLS.filter((tool) => {
     const matchesSearch = tool.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -73,12 +73,25 @@ export default function ToolsPage() {
                   <div className="flex items-start justify-between mb-4">
                     <div className="w-14 h-14 bg-gradient-to-br from-secondary/20 to-accent/20 rounded-xl flex items-center justify-center">
                       <span className="text-3xl">
+                        {tool.icon === "Users" && "👥"}
                         {tool.icon === "Calculator" && "🧮"}
-                        {tool.icon === "LineChart" && "📈"}
-                        {tool.icon === "Target" && "🎯"}
-                        {tool.icon === "FileText" && "📄"}
+                        {tool.icon === "Sparkles" && "✨"}
+                        {tool.icon === "Search" && "🔍"}
+                        {tool.icon === "Plane" && "✈️"}
+                        {tool.icon === "Trophy" && "🏆"}
+                        {tool.icon === "Rocket" && "🚀"}
                         {tool.icon === "TrendingUp" && "📊"}
+                        {tool.icon === "ShoppingCart" && "🛒"}
+                        {tool.icon === "Radio" && "📡"}
+                        {tool.icon === "Crown" && "👑"}
+                        {tool.icon === "Lightbulb" && "💡"}
+                        {tool.icon === "Workflow" && "⚙️"}
+                        {tool.icon === "Target" && "🎯"}
+                        {tool.icon === "CheckCircle" && "✓"}
                         {tool.icon === "Mail" && "✉️"}
+                        {tool.icon === "Link" && "🔗"}
+                        {tool.icon === "Code" && "💻"}
+                        {tool.icon === "Library" && "📚"}
                       </span>
                     </div>
                     <div className="flex flex-col gap-1 items-end">
