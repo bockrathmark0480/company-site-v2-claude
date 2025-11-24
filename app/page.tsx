@@ -19,16 +19,16 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
           <div className="space-y-8">
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight animate-fade-in">
-              Transform Healthcare & Telecom
+              Transform Your Business
               <br />
               <span className="bg-gradient-to-r from-secondary via-accent to-orange bg-clip-text text-transparent">
-                Operations with Enterprise AI
+                with AI-Powered Automation
               </span>
             </h1>
 
             <p className="text-xl md:text-2xl text-gray-200 max-w-4xl mx-auto leading-relaxed">
-              We build custom AI agents, intelligent workflows, and automation systems that deliver
-              measurable ROI - backed by {METRICS.revenueImpact} in proven B2B revenue impact
+              Custom AI agents, intelligent workflows, and automation systems that deliver
+              measurable ROI for organizations in any industry - backed by {METRICS.revenueImpact} in proven revenue impact
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
@@ -82,7 +82,7 @@ export default function HomePage() {
               Sound Familiar?
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Common challenges we solve for healthcare and telecom companies
+              Common challenges we solve for organizations across all industries
             </p>
           </div>
 
@@ -353,40 +353,45 @@ export default function HomePage() {
               Industry Expertise
             </h2>
             <p className="text-xl text-gray-200 max-w-3xl mx-auto">
-              Specialized AI solutions for your industry
+              AI automation solutions tailored for your industry's unique challenges and compliance requirements
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {INDUSTRIES.map((industry) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {INDUSTRIES.slice(0, 6).map((industry) => (
               <Card key={industry.id} className="bg-white/10 backdrop-blur-lg border-white/20 text-white card-hover">
                 <CardHeader>
-                  <div className="w-16 h-16 bg-gradient-to-br from-secondary to-accent rounded-xl flex items-center justify-center mb-4">
-                    <span className="text-3xl">
+                  <div className="w-14 h-14 bg-gradient-to-br from-secondary to-accent rounded-xl flex items-center justify-center mb-4">
+                    <span className="text-2xl">
                       {industry.icon === "Heart" && "❤️"}
                       {industry.icon === "Radio" && "📡"}
+                      {industry.icon === "DollarSign" && "💰"}
+                      {industry.icon === "Factory" && "🏭"}
+                      {industry.icon === "ShoppingCart" && "🛒"}
+                      {industry.icon === "Code" && "💻"}
+                      {industry.icon === "Briefcase" && "💼"}
+                      {industry.icon === "Truck" && "🚚"}
+                      {industry.icon === "GraduationCap" && "🎓"}
+                      {industry.icon === "Building" && "🏢"}
                     </span>
                   </div>
-                  <CardTitle className="text-3xl text-white">{industry.name}</CardTitle>
-                  <CardDescription className="text-gray-200 text-base">
+                  <CardTitle className="text-xl text-white">{industry.name}</CardTitle>
+                  <CardDescription className="text-gray-300 text-sm">
                     {industry.description}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="space-y-4">
-                    <div>
-                      <h4 className="font-semibold mb-3">Common Use Cases:</h4>
-                      <ul className="space-y-2">
-                        {industry.useCases.slice(0, 3).map((useCase, idx) => (
-                          <li key={idx} className="flex items-start gap-2 text-sm">
-                            <span className="text-accent mt-1">✓</span>
-                            <span>{useCase}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  <div className="space-y-3">
+                    <ul className="space-y-1">
+                      {industry.useCases.slice(0, 3).map((useCase, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-sm text-gray-200">
+                          <span className="text-accent mt-0.5">✓</span>
+                          <span>{useCase}</span>
+                        </li>
+                      ))}
+                    </ul>
                     <Link href={`/industries#${industry.id}`}>
-                      <Button variant="secondary" className="w-full">
+                      <Button variant="secondary" size="sm" className="w-full mt-2">
                         Learn More →
                       </Button>
                     </Link>
@@ -394,6 +399,14 @@ export default function HomePage() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Link href="/industries">
+              <Button variant="outline" size="lg" className="bg-white/10 border-white text-white hover:bg-white hover:text-primary">
+                View All Industries ({INDUSTRIES.length}+)
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
