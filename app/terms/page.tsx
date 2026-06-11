@@ -1,0 +1,209 @@
+import { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "MAB AI Strategies Terms of Service - The terms governing use of our website and services.",
+};
+
+export default function TermsPage() {
+  return (
+    <div className="flex flex-col pt-20 min-h-screen">
+      <section className="py-16 bg-gradient-to-br from-primary to-primary/90 text-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Terms of Service</h1>
+          <p className="text-gray-200">Last updated: January 1, 2026</p>
+        </div>
+      </section>
+
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="space-y-10 text-gray-700">
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">1. Acceptance of Terms</h2>
+              <p>
+                By accessing and using the MAB AI Strategies LLC website (<strong>mabaistrategies.com</strong>)
+                and any related services, you accept and agree to be bound by these Terms of Service and our
+                Privacy Policy. If you do not agree to these terms, please do not use our website or services.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">2. Services Description</h2>
+              <p>MAB AI Strategies LLC provides:</p>
+              <ul className="list-disc pl-6 space-y-2 mt-3">
+                <li>AI automation consulting and strategy services</li>
+                <li>Custom AI agent development</li>
+                <li>Business process automation implementation</li>
+                <li>Educational content, tools, and resources related to AI automation</li>
+                <li>The MAB Mindsphere newsletter</li>
+                <li>ROI Calculator and AI Maturity Assessment tools</li>
+                <li>The GEM Library of AI tools and automation solutions</li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">3. Website Use</h2>
+              <h3 className="text-xl font-semibold text-gray-800 mb-3">Permitted Use</h3>
+              <p>You may use our website for lawful purposes to:</p>
+              <ul className="list-disc pl-6 space-y-2 mt-3">
+                <li>Learn about our services and capabilities</li>
+                <li>Contact us for business inquiries</li>
+                <li>Use our free tools (ROI Calculator, Assessment) for your business planning</li>
+                <li>Subscribe to our newsletter</li>
+                <li>Access educational content we publish</li>
+              </ul>
+
+              <h3 className="text-xl font-semibold text-gray-800 mt-6 mb-3">Prohibited Use</h3>
+              <p>You may not:</p>
+              <ul className="list-disc pl-6 space-y-2 mt-3">
+                <li>Use the website for any unlawful purpose or in violation of any regulations</li>
+                <li>Attempt to gain unauthorized access to any portion of the website or related systems</li>
+                <li>Transmit any harmful, offensive, or disruptive content</li>
+                <li>Scrape, crawl, or systematically extract data from the website without permission</li>
+                <li>Impersonate MAB AI Strategies, its employees, or other users</li>
+                <li>Use our tools to generate misleading or fraudulent business projections</li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">4. Intellectual Property</h2>
+              <p>
+                All content on this website, including but not limited to text, graphics, logos, images,
+                software tools, and the GEM Library, is the property of MAB AI Strategies LLC and is
+                protected by applicable copyright, trademark, and intellectual property laws.
+              </p>
+              <p className="mt-3">
+                You may not reproduce, distribute, modify, create derivative works from, publicly display,
+                or commercially exploit any content from this website without our express written permission.
+              </p>
+              <p className="mt-3">
+                Limited personal, non-commercial use of website content is permitted provided you maintain
+                all copyright and proprietary notices.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">5. Tools and Calculators</h2>
+              <p>
+                The ROI Calculator, AI Maturity Assessment, and other tools provided on this website are
+                for informational and illustrative purposes only. Results generated by these tools:
+              </p>
+              <ul className="list-disc pl-6 space-y-2 mt-3">
+                <li>Are estimates based on general assumptions and industry averages</li>
+                <li>Do not constitute financial, legal, or business advice</li>
+                <li>May not reflect actual results you would achieve</li>
+                <li>Should be verified by qualified professionals before making business decisions</li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">6. Consulting Services</h2>
+              <p>
+                Engagement for our consulting services, AI agent development, and automation implementation
+                is governed by separate service agreements, statements of work, and contracts entered into
+                between MAB AI Strategies LLC and the client. These Terms of Service govern website use
+                only and do not constitute a service contract.
+              </p>
+              <p className="mt-3">
+                Any proposals, estimates, or timelines discussed during consultations are non-binding until
+                a formal agreement is executed.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">7. Newsletter and Communications</h2>
+              <p>By subscribing to The MAB Mindsphere newsletter, you agree to receive periodic emails from us. You can unsubscribe at any time by:</p>
+              <ul className="list-disc pl-6 space-y-2 mt-3">
+                <li>Clicking the unsubscribe link in any email</li>
+                <li>Emailing us at <a href="mailto:unsubscribe@mabaistrategies.com" className="text-secondary hover:underline">unsubscribe@mabaistrategies.com</a></li>
+                <li>Updating your preferences through the newsletter preferences page</li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">8. Disclaimer of Warranties</h2>
+              <p>
+                THE WEBSITE AND ITS CONTENT ARE PROVIDED &quot;AS IS&quot; AND &quot;AS AVAILABLE&quot; WITHOUT WARRANTIES
+                OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+                MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+              </p>
+              <p className="mt-3">
+                We do not warrant that the website will be uninterrupted, error-free, or free of viruses
+                or other harmful components. We do not warrant the accuracy, completeness, or usefulness
+                of any information on the website.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">9. Limitation of Liability</h2>
+              <p>
+                TO THE MAXIMUM EXTENT PERMITTED BY LAW, MAB AI STRATEGIES LLC SHALL NOT BE LIABLE FOR
+                ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT
+                LIMITED TO LOSS OF PROFITS, DATA, BUSINESS OPPORTUNITIES, OR GOODWILL, ARISING FROM YOUR
+                USE OF OR INABILITY TO USE THE WEBSITE OR SERVICES.
+              </p>
+              <p className="mt-3">
+                Our total liability for any claim arising under these Terms shall not exceed the amount
+                paid by you for services in the twelve months preceding the claim, or $100, whichever
+                is greater.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">10. Third-Party Links</h2>
+              <p>
+                Our website may contain links to third-party websites for your convenience. We do not
+                endorse or control these sites and are not responsible for their content, privacy practices,
+                or terms of service. Accessing third-party sites is at your own risk.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">11. Governing Law</h2>
+              <p>
+                These Terms of Service shall be governed by and construed in accordance with the laws of
+                the State of Maryland, without regard to its conflict of law provisions. Any disputes
+                arising under these terms shall be subject to the exclusive jurisdiction of the state and
+                federal courts located in Montgomery County, Maryland.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">12. Changes to Terms</h2>
+              <p>
+                We reserve the right to modify these Terms of Service at any time. We will notify users
+                of material changes by updating the &quot;Last updated&quot; date at the top of this page. Continued
+                use of the website after changes constitutes your acceptance of the new terms.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-2xl font-bold text-primary mb-4">13. Contact Information</h2>
+              <p>For questions about these Terms of Service, contact us:</p>
+              <div className="mt-3 space-y-1">
+                <p><strong>MAB AI Strategies LLC</strong></p>
+                <p>Gaithersburg, MD</p>
+                <p>
+                  Email:{" "}
+                  <a href="mailto:legal@mabaistrategies.com" className="text-secondary hover:underline">
+                    legal@mabaistrategies.com
+                  </a>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <section className="py-8 bg-gray-50 border-t">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap gap-4 text-sm text-gray-600">
+          <Link href="/privacy" className="hover:text-secondary transition-colors">Privacy Policy</Link>
+          <Link href="/" className="hover:text-secondary transition-colors">Back to Home</Link>
+        </div>
+      </section>
+    </div>
+  );
+}

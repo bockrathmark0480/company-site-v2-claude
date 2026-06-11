@@ -1,0 +1,268 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("POSTGRES_PRISMA_URL") // uses connection pooling
+  directUrl = env("POSTGRES_URL_NON_POOLING") // uses a direct connection
+}
+
+// User model for admin authentication
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  role          String    @default("admin") // admin, editor, viewer
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  accounts      Account[]
+  sessions      Session[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// Contact form submissions
+model Contact {
+  id             String   @id @default(cuid())
+  name           String
+  email          String
+  company        String?
+  role           String?
+  phone          String?
+  message        String
+  servicesInterested String[] // Array of service IDs
+  timeline       String?
+  budget         String?
+  source         String?  // How they found us
+  status         String   @default("new") // new, contacted, qualified, converted, closed
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Newsletter subscribers for The MAB Mindsphere
+model NewsletterSubscriber {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  name            String?
+  company         String?
+  industry        String?
+  role            String?
+  interests       String[] // Topics of interest
+  status          String   @default("active") // active, unsubscribed, bounced
+  source          String?  // Where they signed up from
+  subscribedAt    DateTime @default(now())
+  unsubscribedAt  DateTime?
+  lastEmailSentAt DateTime?
+
+  @@index([email])
+  @@index([status])
+}
+
+// Blog posts and resources
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String   // MDX content
+  coverImage  String?
+  author      String   @default("Mark Bockrath")
+  category    String   // AI Trends, Automation, Case Studies, Industry Insights
+  tags        String[]
+  industry    String[] // Industries this post is relevant to
+  published   Boolean  @default(false)
+  featured    Boolean  @default(false)
+  views       Int      @default(0)
+  readTimeMin Int      @default(5)
+  seoTitle    String?
+  seoDescription String?
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+  @@index([published])
+  @@index([category])
+  @@index([publishedAt])
+}
+
+// Case studies for success stories
+model CaseStudy {
+  id                String   @id @default(cuid())
+  title             String
+  slug              String   @unique
+  clientName        String?  // Can be anonymized
+  industry          String
+  companySize       String   // 50-200, 200-500, 500-2000 employees
+  challenge         String   // What problem they had
+  solution          String   // What we implemented
+  technologies      String[] // Tech stack used
+  implementation    String   // How we did it
+  results           Json     // Structured data: {timeSaved: "280 hours/week", costReduction: "$500K", etc}
+  timelineWeeks     Int
+  testimonial       String?
+  testimonialAuthor String?
+  testimonialRole   String?
+  coverImage        String?
+  featured          Boolean  @default(false)
+  published         Boolean  @default(false)
+  publishedAt       DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([slug])
+  @@index([industry])
+  @@index([published])
+}
+
+// GEM Library - Tools, Agents, and Web Apps
+model Tool {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  category        String   // Multi-Agent Systems, Automation, Sales, Analytics, etc.
+  type            String   // web-app, ai-agent, automation, gpt
+  description     String
+  longDescription String?
+  features        String[] // Key features/capabilities
+  technologies    String[] // Tech stack
+  industries      String[] // Applicable industries
+  useCases        String[] // Specific use cases
+  metrics         Json?    // Performance metrics
+  icon            String?
+  coverImage      String?
+  demoUrl         String?  // Live demo URL
+  demoAvailable   Boolean  @default(false)
+  videoUrl        String?  // Demo video
+  featured        Boolean  @default(false)
+  complexity      String   @default("medium") // simple, medium, complex
+  estimatedROI    String?  // e.g., "40-60% cost reduction"
+  implementationTime String? // e.g., "2-4 weeks"
+  pricing         String?  // Custom, Starting at $X
+  published       Boolean  @default(true)
+  views           Int      @default(0)
+  demoRequests    Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([slug])
+  @@index([category])
+  @@index([type])
+  @@index([published])
+}
+
+// Automation Assessment results
+model Assessment {
+  id                  String   @id @default(cuid())
+  email               String
+  name                String?
+  company             String?
+  industry            String?
+  companySize         String?
+  responses           Json     // All quiz answers
+  maturityScore       Int      // 0-100 score
+  recommendations     Json     // Personalized recommendations
+  estimatedSavings    String?  // Calculated potential savings
+  reportSent          Boolean  @default(false)
+  followUpStatus      String   @default("pending") // pending, contacted, converted
+  createdAt           DateTime @default(now())
+
+  @@index([email])
+  @@index([maturityScore])
+  @@index([createdAt])
+}
+
+// Lead tracking (consultation requests)
+model Lead {
+  id                 String   @id @default(cuid())
+  name               String
+  email              String
+  company            String?
+  phone              String?
+  industry           String?
+  companySize        String?
+  servicesInterested String[] // Services they're interested in
+  projectDescription String?
+  timeline           String?
+  budget             String?
+  calendlyScheduled  Boolean  @default(false)
+  scheduledDate      DateTime?
+  status             String   @default("new") // new, qualified, meeting_scheduled, proposal_sent, won, lost
+  priority           String   @default("medium") // high, medium, low
+  source             String?  // calculator, assessment, contact_form, etc.
+  notes              String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// Newsletter editions archive
+model NewsletterEdition {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  subject     String
+  content     String   // HTML or MDX content
+  excerpt     String
+  coverImage  String?
+  category    String   // AI Trends, Automation Strategies, Competitive Intelligence, ROI Case Studies
+  published   Boolean  @default(false)
+  featured    Boolean  @default(false)
+  sentAt      DateTime?
+  recipientCount Int?
+  openRate    Float?
+  clickRate   Float?
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([slug])
+  @@index([published])
+  @@index([publishedAt])
+}

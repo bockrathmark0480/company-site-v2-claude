@@ -23,9 +23,9 @@ export default function AboutPage() {
       description: `Self-taught AI developer, built ${METRICS.aiAgentsBuilt} custom agents, ${METRICS.webApps} web apps, and ${METRICS.automationTools} automation tools`
     },
     {
-      year: "2025",
+      year: "2026",
       title: "MAB AI Strategies Launch",
-      description: "Founded to help businesses leverage AI without enterprise budgets"
+      description: "Founded to help businesses across all industries leverage AI without enterprise budgets"
     }
   ];
 
