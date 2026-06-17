@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sendEmail, emailTemplates } from '@/lib/email';
+import prisma from '@/lib/prisma';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -22,8 +23,22 @@ export async function POST(request: NextRequest) {
     // Validate input
     const validatedData = contactSchema.parse(body);
 
-    // In production, save to database via Prisma
-    // For now, we'll just send emails
+    // Save to database
+    await prisma.contact.create({
+      data: {
+        name: validatedData.name,
+        email: validatedData.email,
+        company: validatedData.company,
+        role: validatedData.role,
+        phone: validatedData.phone,
+        message: validatedData.message,
+        servicesInterested: validatedData.servicesInterested || [],
+        timeline: validatedData.timeline,
+        budget: validatedData.budget,
+        source: validatedData.source,
+        status: 'new',
+      },
+    });
 
     // Send confirmation email to user
     const userEmail = emailTemplates.contactConfirmation(validatedData.name);

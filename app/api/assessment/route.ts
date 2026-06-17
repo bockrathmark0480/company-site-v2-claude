@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sendEmail, emailTemplates, addToSenderList } from '@/lib/email';
+import prisma from '@/lib/prisma';
 
 const assessmentSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -92,6 +93,22 @@ export async function POST(request: NextRequest) {
 
     // Calculate results
     const results = calculateResults(validatedData.responses);
+
+    // Save to database
+    await prisma.assessment.create({
+      data: {
+        email: validatedData.email,
+        name: validatedData.name,
+        company: validatedData.company,
+        industry: validatedData.industry,
+        companySize: validatedData.companySize,
+        responses: validatedData.responses,
+        maturityScore: results.score,
+        recommendations: results.recommendations,
+        estimatedSavings: results.estimatedSavings,
+        reportSent: true,
+      },
+    });
 
     // Add to newsletter list (opt-in for assessment results)
     await addToSenderList(
