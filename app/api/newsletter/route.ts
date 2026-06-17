@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { sendEmail, emailTemplates, addToSenderList } from '@/lib/email';
+import prisma from '@/lib/prisma';
 
 const newsletterSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -18,6 +19,30 @@ export async function POST(request: NextRequest) {
 
     // Validate input
     const validatedData = newsletterSchema.parse(body);
+
+    // Save to database
+    await prisma.newsletterSubscriber.upsert({
+      where: { email: validatedData.email },
+      update: {
+        name: validatedData.name,
+        company: validatedData.company,
+        industry: validatedData.industry,
+        role: validatedData.role,
+        interests: validatedData.interests || [],
+        source: validatedData.source,
+        status: 'active',
+      },
+      create: {
+        email: validatedData.email,
+        name: validatedData.name,
+        company: validatedData.company,
+        industry: validatedData.industry,
+        role: validatedData.role,
+        interests: validatedData.interests || [],
+        source: validatedData.source,
+        status: 'active',
+      },
+    });
 
     // Add to Sender.com list
     const senderResult = await addToSenderList(

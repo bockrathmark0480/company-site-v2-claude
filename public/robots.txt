@@ -1,3 +1,0 @@
-# Prevent search engine indexing for preview/testing
-User-agent: *
-Disallow: /
